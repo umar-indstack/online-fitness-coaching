@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FitCoach Online | Virtual Fitness Training</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #ffffff;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: #ffffff;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #667eea;
+}
+
+.cta-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Hero Section */
+.hero {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  line-height: 1.2;
+  color: #1a1a1a;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #4a5568;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 18px 40px;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: white;
+  color: #667eea;
+  padding: 18px 40px;
+  border: 2px solid #667eea;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+}
+
+.btn-secondary:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  max-width: 800px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  padding: 60px;
+  color: white;
+  font-size: 120px;
+  text-align: center;
+}
+
+/* Features Section */
+.features {
+  padding: 100px 20px;
+  background: #ffffff;
+}
+
+.features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #1a1a1a;
+}
+
+.section-title span {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.feature-card {
+  background: #f8f9fa;
+  padding: 40px;
+  border-radius: 20px;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.feature-card:hover {
+  border-color: #667eea;
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.15);
+  background: #ffffff;
+}
+
+.feature-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #1a1a1a;
+}
+
+.feature-card p {
+  color: #4a5568;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Programs Section */
+.programs {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.programs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+
+.program-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+}
+
+.program-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.program-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px;
+  text-align: center;
+  color: white;
+}
+
+.program-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
+}
+
+.program-header h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.program-header p {
+  opacity: 0.9;
+  font-size: 16px;
+}
+
+.program-content {
+  padding: 40px;
+}
+
+.program-features {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.program-features li {
+  color: #4a5568;
+  margin-bottom: 15px;
+  padding-left: 30px;
+  position: relative;
+  line-height: 1.8;
+}
+
+.program-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.program-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* How It Works */
+.how-it-works {
+  padding: 100px 20px;
+  background: #ffffff;
+}
+
+.how-it-works-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.step-card {
+  text-align: center;
+  padding: 30px;
+}
+
+.step-number {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  margin: 0 auto 20px;
+}
+
+.step-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #1a1a1a;
+}
+
+.step-card p {
+  color: #4a5568;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Testimonials */
+.testimonials {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.testimonials-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.testimonial-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.testimonial-text {
+  color: #4a5568;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.author-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  font-weight: 700;
+}
+
+.author-info h4 {
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a1a;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.author-info p {
+  color: #667eea;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  text-align: center;
+  color: white;
+}
+
+.cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-content h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.cta-content p {
+  font-size: 20px;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+/* Footer */
+footer {
+  background: #1a1a1a;
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #a0aec0;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 2;
+  display: block;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #667eea;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #2d3748;
+  color: #718096;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .features-grid,
+  .programs-grid,
+  .steps-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-content h2 {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo">💻 FitCoach Online</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#programs" class="cta-button">Start Training</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Train Anywhere, <span>Anytime</span></h1>
+    <p>Get personalized fitness coaching from expert trainers through live video sessions, custom workout plans, and 24/7 support. Achieve your goals from the comfort of your home.</p>
+    <div class="hero-buttons">
+      <a href="#programs" class="btn-primary">Start Free Trial</a>
+      <button class="btn-secondary">Watch Demo</button>
+    </div>
+    <div class="hero-image">📱</div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="features-container">
+    <h2 class="section-title">Why Choose <span>Online Coaching</span></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎥</div>
+        <h3>Live Video Sessions</h3>
+        <p>One-on-one training sessions via video call. Get real-time feedback and corrections from your personal trainer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile App Access</h3>
+        <p>Access your workout plans, track progress, and communicate with your coach through our dedicated mobile app.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Flexible Scheduling</h3>
+        <p>Book sessions at your convenience. Train early morning, late night, or anytime that works for you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Custom Workout Plans</h3>
+        <p>Personalized training programs designed specifically for your goals, fitness level, and available equipment.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Progress Tracking</h3>
+        <p>Monitor your progress with detailed analytics, photos, measurements, and performance metrics.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>24/7 Support</h3>
+        <p>Get answers to your questions anytime. Chat with your coach, join community forums, and access resources.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="programs-container">
+    <h2 class="section-title">Training <span>Programs</span></h2>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-header">
+          <div class="program-icon">🏋️</div>
+          <h3>Weight Loss</h3>
+          <p>Lose weight effectively with structured programs</p>
+        </div>
+        <div class="program-content">
+          <ul class="program-features">
+            <li>Customized meal plans</li>
+            <li>Cardio & strength workouts</li>
+            <li>Weekly progress check-ins</li>
+            <li>Nutrition guidance</li>
+            <li>Motivation & accountability</li>
+          </ul>
+          <div class="program-price">₹2,999/mo</div>
+          <button class="btn-primary" style="width: 100%;">Choose Plan</button>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="program-header">
+          <div class="program-icon">💪</div>
+          <h3>Muscle Building</h3>
+          <p>Build lean muscle mass and strength</p>
+        </div>
+        <div class="program-content">
+          <ul class="program-features">
+            <li>Progressive overload training</li>
+            <li>Form correction sessions</li>
+            <li>Supplement guidance</li>
+            <li>Recovery protocols</li>
+            <li>Advanced techniques</li>
+          </ul>
+          <div class="program-price">₹3,499/mo</div>
+          <button class="btn-primary" style="width: 100%;">Choose Plan</button>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="program-header">
+          <div class="program-icon">🏃</div>
+          <h3>General Fitness</h3>
+          <p>Improve overall health and wellness</p>
+        </div>
+        <div class="program-content">
+          <ul class="program-features">
+            <li>Balanced workout routines</li>
+            <li>Flexibility training</li>
+            <li>Cardio conditioning</li>
+            <li>Lifestyle coaching</li>
+            <li>Habit formation</li>
+          </ul>
+          <div class="program-price">₹2,499/mo</div>
+          <button class="btn-primary" style="width: 100%;">Choose Plan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how-it-works">
+  <div class="how-it-works-container">
+    <h2 class="section-title">How It <span>Works</span></h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3>Sign Up</h3>
+        <p>Create your account and complete a detailed fitness assessment. Tell us about your goals, experience, and preferences.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3>Get Matched</h3>
+        <p>We'll match you with a certified trainer who specializes in your goals and fits your schedule and communication style.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3>Start Training</h3>
+        <p>Begin your personalized program with live video sessions, custom workout plans, and ongoing support from your coach.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h3>Achieve Results</h3>
+        <p>Track your progress, adjust your plan as needed, and celebrate your achievements with your dedicated coach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="testimonials-container">
+    <h2 class="section-title">Success <span>Stories</span></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text">"I lost 15kg in 3 months with online coaching! The flexibility to train at home and the constant support from my coach made all the difference."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div class="author-info">
+            <h4>Sunita Kaur</h4>
+            <p>Weight Loss Program</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"The best investment I've made. My trainer is always available, and the custom workout plans fit perfectly into my busy schedule."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">VM</div>
+          <div class="author-info">
+            <h4>Vikram Mehta</h4>
+            <p>Muscle Building Program</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Online coaching gave me the accountability I needed. The progress tracking and regular check-ins kept me motivated throughout my journey."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AS</div>
+          <div class="author-info">
+            <h4>Anjali Sharma</h4>
+            <p>General Fitness Program</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>Ready to Transform Your Life?</h2>
+    <p>Join thousands of people achieving their fitness goals with online coaching. Start your free trial today!</p>
+    <a href="#programs" class="btn-primary" style="background: white; color: #667eea;">Start Free Trial</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>FitCoach Online</h3>
+      <p>Your personal trainer in your pocket. Get expert fitness coaching from anywhere, anytime.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#programs">Programs</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>📞 +91 XXXXXXXXXX</p>
+      <p>✉️ support@fitcoachonline.in</p>
+      <p>📍 Delhi, NCR</p>
+    </div>
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+      <a href="#">Twitter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 FitCoach Online. All rights reserved. | Train smart, live strong.</p>
+  </div>
+</footer>
+
+</body>
+</html>
